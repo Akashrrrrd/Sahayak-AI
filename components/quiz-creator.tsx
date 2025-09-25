@@ -112,59 +112,59 @@ Format using Markdown for easy reading and printing.`,
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Main Quiz Generator */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional-lg">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 dark:text-white">
-            <CheckCircle className="h-6 w-6 text-green-600" />
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
+          <CardTitle className="flex items-center gap-2 dark:text-white text-xl sm:text-2xl">
+            <CheckCircle className="h-6 w-6 sm:h-7 sm:w-7 text-slate-600 dark:text-slate-400" />
             Generate Quiz
           </CardTitle>
-          <CardDescription className="text-sm dark:text-gray-400">
+          <CardDescription className="text-base dark:text-gray-400 leading-relaxed">
             Create customized quizzes for your classroom
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="text-sm font-medium mb-2 block dark:text-white">Subject</label>
+        <CardContent className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="space-y-4">
+              <label className="text-sm font-semibold dark:text-gray-300 block">Subject</label>
               <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-14 rounded-xl">
                   <SelectValue placeholder="Select subject" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-xl">
                   {subjects.map((subject) => (
-                    <SelectItem key={subject.id} value={subject.id}>
+                    <SelectItem key={subject.id} value={subject.id} className="py-4 rounded-lg">
                       {subject.icon} {subject.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-            <div>
-              <label className="text-sm font-medium mb-2 block dark:text-white">Grade</label>
+            <div className="space-y-4">
+              <label className="text-sm font-semibold dark:text-gray-300 block">Grade</label>
               <Select value={selectedGrade} onValueChange={setSelectedGrade}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-14 rounded-xl">
                   <SelectValue placeholder="Select grade" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-xl">
                   {grades.map((grade) => (
-                    <SelectItem key={grade} value={grade}>
+                    <SelectItem key={grade} value={grade} className="py-4 rounded-lg">
                       Grade {grade}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-            <div>
-              <label className="text-sm font-medium mb-2 block dark:text-white">Number of Questions</label>
+            <div className="space-y-4">
+              <label className="text-sm font-semibold dark:text-gray-300 block">Number of Questions</label>
               <Select value={numQuestions.toString()} onValueChange={(value) => setNumQuestions(Number(value))}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-14 rounded-xl">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-xl">
                   {[5, 10, 15, 20].map((num) => (
-                    <SelectItem key={num} value={num.toString()}>
+                    <SelectItem key={num} value={num.toString()} className="py-4 rounded-lg">
                       {num} Questions
                     </SelectItem>
                   ))}
@@ -172,28 +172,28 @@ Format using Markdown for easy reading and printing.`,
               </Select>
             </div>
           </div>
-          <div>
-            <label className="text-sm font-medium mb-2 block dark:text-white">Topic</label>
+          <div className="space-y-4">
+            <label className="text-sm font-semibold dark:text-gray-300 block">Topic</label>
             <Input
               placeholder="Enter the topic (e.g., Fractions, Photosynthesis, Indian History)"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="w-full"
+              className="w-full h-14 rounded-xl focus:ring-2 focus:ring-slate-500 dark:focus:ring-slate-400"
             />
           </div>
           <Button
             onClick={generateQuiz}
             disabled={!selectedSubject || !selectedGrade || !topic.trim() || isGenerating}
-            className="w-full shadow-professional hover-lift"
+            className="w-full h-14 text-base font-semibold shadow-professional hover-lift rounded-xl bg-slate-600 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-800"
           >
             {isGenerating ? (
               <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Loader2 className="h-5 w-5 mr-2 animate-spin" />
                 Generating Quiz...
               </>
             ) : (
               <>
-                <CheckCircle className="h-4 w-4 mr-2" />
+                <CheckCircle className="h-5 w-5 mr-2" />
                 Generate Quiz
               </>
             )}
@@ -203,9 +203,12 @@ Format using Markdown for easy reading and printing.`,
 
       {/* Generated Quiz */}
       {quiz && (
-        <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional-lg">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="dark:text-white">Your Quiz</CardTitle>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-4 flex flex-row items-center justify-between">
+            <CardTitle className="dark:text-white flex items-center gap-2">
+              <CheckCircle className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+              Your Custom Quiz
+            </CardTitle>
             <Button
               variant="outline"
               onClick={downloadQuiz}
@@ -215,9 +218,9 @@ Format using Markdown for easy reading and printing.`,
               Download Quiz
             </Button>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             <div
-              className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg prose dark:prose-invert max-w-none text-sm max-h-96 overflow-y-auto leading-relaxed"
+              className="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-6 rounded-xl border-l-4 border-indigo-500 dark:border-blue-400 prose dark:prose-invert max-w-none text-sm max-h-96 overflow-y-auto educational-prose"
               dangerouslySetInnerHTML={renderMarkdown(quiz)}
             />
           </CardContent>
@@ -226,56 +229,56 @@ Format using Markdown for easy reading and printing.`,
 
       {/* Features */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional">
-          <CardContent className="p-6 text-center">
-            <Target className="h-8 w-8 text-blue-600 dark:text-blue-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white">Grade-Appropriate</h3>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Questions matched to student level</p>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <Target className="h-10 w-10 text-blue-600 dark:text-blue-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Grade-Appropriate</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Questions matched to student level</p>
           </CardContent>
         </Card>
 
-        <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional">
-          <CardContent className="p-6 text-center">
-            <Users className="h-8 w-8 text-green-600 dark:text-green-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white">Multiple Choice</h3>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Easy to grade format</p>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <Users className="h-10 w-10 text-emerald-600 dark:text-emerald-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Multiple Choice</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Easy to grade format</p>
           </CardContent>
         </Card>
 
-        <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional">
-          <CardContent className="p-6 text-center">
-            <Clock className="h-8 w-8 text-orange-600 dark:text-orange-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white">Customizable</h3>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Choose number of questions</p>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <Clock className="h-10 w-10 text-amber-600 dark:text-amber-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Customizable</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Choose number of questions</p>
           </CardContent>
         </Card>
 
-        <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional">
-          <CardContent className="p-6 text-center">
-            <BookOpen className="h-8 w-8 text-purple-600 dark:text-purple-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white">Answer Key</h3>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Included for quick grading</p>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <BookOpen className="h-10 w-10 text-violet-600 dark:text-violet-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Answer Key</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Included for quick grading</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Sample Topics */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700 shadow-professional">
-        <CardHeader>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-2 dark:text-white">
-            <Lightbulb className="h-5 w-5" />
+            <Lightbulb className="h-5 w-5 text-amber-600 dark:text-amber-400" />
             Try These Topics
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {sampleTopics.map((sampleTopic, index) => (
               <Button
                 key={index}
                 variant="outline"
                 size="sm"
                 onClick={() => setTopic(sampleTopic)}
-                className="justify-start text-left h-auto p-3 dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift"
+                className="justify-start text-left h-auto p-4 dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift rounded-xl border-2 hover:border-slate-300 dark:hover:border-slate-600"
               >
                 {sampleTopic}
               </Button>

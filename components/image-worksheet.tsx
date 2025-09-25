@@ -155,46 +155,46 @@ Create a worksheet with:
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-8">
       {/* Image Upload */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 dark:text-white">
-            <Camera className="h-5 w-5" />
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
+          <CardTitle className="flex items-center gap-2 dark:text-white text-xl sm:text-2xl">
+            <Camera className="h-6 w-6 sm:h-7 sm:w-7 text-cyan-600 dark:text-cyan-400" />
             Textbook to Worksheet Generator
           </CardTitle>
-          <CardDescription className="dark:text-gray-400">
+          <CardDescription className="dark:text-gray-400 text-base leading-relaxed">
             Upload a photo of textbook page to generate differentiated worksheets
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-8">
           <Button
             onClick={() => fileInputRef.current?.click()}
             variant="outline"
-            className="w-full dark:border-gray-600 dark:text-gray-300"
+            className="w-full h-14 text-base font-semibold shadow-professional hover-lift rounded-xl border-2 hover:border-cyan-300 dark:hover:border-cyan-600 dark:border-gray-600 dark:text-gray-300"
           >
-            <Upload className="h-4 w-4 mr-2" />
+            <Upload className="h-5 w-5 mr-2" />
             Upload Textbook Photo
           </Button>
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
 
           {selectedImage && (
-            <div className="space-y-4">
-              <div className="border rounded-lg p-4 dark:border-gray-600">
+            <div className="space-y-6">
+              <div className="border-2 rounded-xl p-6 dark:border-gray-600 bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30">
                 <img
                   src={selectedImage || "/placeholder.svg"}
                   alt="Uploaded textbook page"
-                  className="max-w-full h-auto max-h-64 mx-auto rounded"
+                  className="max-w-full h-auto max-h-80 mx-auto rounded-xl shadow-lg"
                 />
               </div>
 
               {extractedText && (
-                <div className="space-y-2">
-                  <label className="text-sm font-medium dark:text-gray-300">Extracted Text:</label>
-                  <div className="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg text-sm max-h-32 overflow-y-auto dark:text-gray-200">
+                <div className="space-y-4">
+                  <label className="text-sm font-semibold dark:text-gray-300 block">Extracted Text:</label>
+                  <div className="bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-4 rounded-xl text-sm max-h-40 overflow-y-auto dark:text-gray-200 border-l-4 border-cyan-500 dark:border-blue-400">
                     {isExtracting ? (
                       <div className="flex items-center gap-2">
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <Loader2 className="h-5 w-5 animate-spin" />
                         Extracting text from image...
                       </div>
                     ) : (
@@ -210,18 +210,18 @@ Create a worksheet with:
 
       {/* Grade Selection & Generation */}
       {extractedText && !extractedText.includes("Extracting") && !isExtracting && (
-        <Card className="dark:bg-gray-800 dark:border-gray-700">
-          <CardHeader>
-            <CardTitle className="dark:text-white">Generate Differentiated Worksheets</CardTitle>
-            <CardDescription className="dark:text-gray-400">
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-6">
+            <CardTitle className="dark:text-white text-xl">Generate Differentiated Worksheets</CardTitle>
+            <CardDescription className="dark:text-gray-400 text-base leading-relaxed">
               Create worksheets tailored for different grade levels
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+          <CardContent className="space-y-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
               {Object.entries(gradeConfigs).map(([grade, config]) => (
-                <div key={grade} className="space-y-2">
-                  <Badge variant="outline" className="w-full justify-center dark:border-gray-600 dark:text-gray-300">
+                <div key={grade} className="space-y-4">
+                  <Badge variant="outline" className="w-full justify-center dark:border-gray-600 dark:text-gray-300 px-4 py-2 rounded-xl border-2">
                     {config.name}
                   </Badge>
                   <Button
@@ -229,17 +229,17 @@ Create a worksheet with:
                     disabled={isGenerating}
                     variant={worksheets[grade] ? "secondary" : "default"}
                     size="sm"
-                    className="w-full"
+                    className={`w-full h-12 rounded-xl shadow-professional hover-lift ${worksheets[grade] ? 'bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200' : 'bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-700 dark:hover:bg-cyan-800'}`}
                   >
                     {isGenerating ? (
-                      <Loader2 className="h-3 w-3 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     ) : worksheets[grade] ? (
                       "Generated ✓"
                     ) : (
                       "Generate"
                     )}
                   </Button>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{config.activities}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{config.activities}</p>
                 </div>
               ))}
             </div>
@@ -249,29 +249,29 @@ Create a worksheet with:
 
       {/* Generated Worksheets */}
       {Object.keys(worksheets).length > 0 && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           {Object.entries(worksheets).map(([grade, content]) => (
-            <Card key={grade} className="dark:bg-gray-800 dark:border-gray-700">
-              <CardHeader>
+            <Card key={grade} className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+              <CardHeader className="pb-6">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="flex items-center gap-2 dark:text-white">
-                    <FileText className="h-5 w-5" />
+                  <CardTitle className="flex items-center gap-2 dark:text-white text-xl">
+                    <FileText className="h-6 w-6 text-cyan-600 dark:text-cyan-400" />
                     Grade {grade} Worksheet
                   </CardTitle>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => downloadWorksheet(grade)}
-                    className="dark:border-gray-600 dark:text-gray-300"
+                    className="dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift rounded-xl border-2 hover:border-cyan-300 dark:hover:border-cyan-600"
                   >
-                    <Download className="h-4 w-4 mr-2" />
+                    <Download className="h-5 w-5 mr-2" />
                     Download
                   </Button>
                 </div>
               </CardHeader>
               <CardContent>
                 <div
-                  className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg prose dark:prose-invert max-w-none text-sm max-h-64 overflow-y-auto"
+                  className="bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-6 rounded-xl border-l-4 border-cyan-500 dark:border-blue-400 prose dark:prose-invert max-w-none text-base max-h-80 overflow-y-auto educational-prose"
                   dangerouslySetInnerHTML={renderMarkdown(content)}
                 />
               </CardContent>

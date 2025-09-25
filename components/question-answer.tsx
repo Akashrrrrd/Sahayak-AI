@@ -102,28 +102,28 @@ export default function QuestionAnswer() {
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-8">
       {/* Question Input */}
-      <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-        <CardHeader>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-3 dark:text-white text-xl sm:text-2xl">
-            <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />
+            <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7 text-indigo-600 dark:text-indigo-400" />
             Ask Any Question
           </CardTitle>
-          <CardDescription className="dark:text-gray-400 text-base">
+          <CardDescription className="dark:text-gray-400 text-base leading-relaxed">
             Get instant answers with local analogies and examples
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="flex flex-col sm:flex-row gap-4">
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="flex flex-col sm:flex-row gap-6">
               <Input
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Ask any question about science, math, or general knowledge..."
-                className="flex-1 dark:bg-gray-700 dark:border-gray-600 dark:text-white h-12 text-base"
+                className="flex-1 dark:bg-gray-700 dark:border-gray-600 dark:text-white h-14 text-base rounded-xl focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400"
               />
-              <Button type="submit" disabled={isGenerating || !question.trim()} className="w-full sm:w-auto h-12 px-6 shadow-professional hover-lift">
+              <Button type="submit" disabled={isGenerating || !question.trim()} className="w-full sm:w-auto h-14 px-8 shadow-professional hover-lift rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-700 dark:hover:bg-indigo-800">
                 {isGenerating ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
               </Button>
             </div>
@@ -133,24 +133,27 @@ export default function QuestionAnswer() {
 
       {/* Current Answer */}
       {answer && (
-        <Card className="dark:bg-gray-800 dark:border-gray-700">
-          <CardHeader>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-6">
             <div className="flex items-center justify-between">
-              <CardTitle className="dark:text-white">Answer</CardTitle>
+              <CardTitle className="dark:text-white flex items-center gap-2 text-xl">
+                <Lightbulb className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+                Explanation
+              </CardTitle>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={speakAnswer}
-                className="dark:border-gray-600 dark:text-gray-300 bg-transparent"
+                className="dark:border-gray-600 dark:text-gray-300 bg-transparent shadow-professional hover-lift rounded-xl border-2 hover:border-indigo-300 dark:hover:border-indigo-600"
               >
-                <Volume2 className="h-4 w-4 mr-2" />
+                <Volume2 className="h-5 w-5 mr-2" />
                 Listen
               </Button>
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             <div
-              className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg prose dark:prose-invert max-w-none overflow-y-auto max-h-96"
+              className="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-6 rounded-xl border-l-4 border-indigo-500 dark:border-blue-400 prose dark:prose-invert max-w-none text-base overflow-y-auto max-h-96 educational-prose"
               dangerouslySetInnerHTML={renderMarkdown(answer)}
             />
           </CardContent>
@@ -158,22 +161,22 @@ export default function QuestionAnswer() {
       )}
 
       {/* Sample Questions */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700">
-        <CardHeader>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-2 dark:text-white">
-            <Lightbulb className="h-5 w-5" />
+            <Lightbulb className="h-5 w-5 text-amber-600 dark:text-amber-400" />
             Try These Questions
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {sampleQuestions.map((sampleQ, index) => (
               <Button
                 key={index}
                 variant="outline"
                 size="sm"
                 onClick={() => generateAnswer(sampleQ)}
-                className="justify-start text-left h-auto p-3 dark:border-gray-600 dark:text-gray-300"
+                className="justify-start text-left h-auto p-4 dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift rounded-xl border-2 hover:border-indigo-300 dark:hover:border-indigo-600"
                 disabled={isGenerating}
               >
                 {sampleQ}
@@ -185,20 +188,20 @@ export default function QuestionAnswer() {
 
       {/* Conversation History */}
       {conversationHistory.length > 0 && (
-        <Card className="dark:bg-gray-800 dark:border-gray-700">
-          <CardHeader>
-            <CardTitle className="dark:text-white">Recent Questions & Answers</CardTitle>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-6">
+            <CardTitle className="dark:text-white text-xl">Recent Questions & Answers</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4 max-h-64 overflow-y-auto">
+            <div className="space-y-6 max-h-80 overflow-y-auto">
               {conversationHistory
                 .slice(-3)
                 .reverse()
                 .map((item, index) => (
-                  <div key={index} className="border-l-4 border-blue-200 dark:border-blue-600 pl-4 space-y-2">
-                    <div className="font-medium text-sm text-blue-700 dark:text-blue-400">Q: {item.question}</div>
+                  <div key={index} className="border-l-4 border-indigo-300 dark:border-indigo-600 pl-6 space-y-4 bg-gradient-to-r from-indigo-50/50 via-blue-50/50 to-purple-50/50 dark:from-slate-800/20 dark:via-gray-800/20 dark:to-slate-800/20 p-4 rounded-xl">
+                    <div className="font-semibold text-base text-indigo-700 dark:text-indigo-400">Q: {item.question}</div>
                     <div
-                      className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 prose dark:prose-invert max-w-none"
+                      className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 prose dark:prose-invert max-w-none leading-relaxed"
                       dangerouslySetInnerHTML={renderMarkdown(item.answer)}
                     />
                   </div>

@@ -19,7 +19,7 @@ const visualTypes = [
 const samplePrompts = [
   "Draw water cycle with sun, clouds, rain, and arrows",
   "Create a chart showing different types of animals",
-  "Make a simple map of our village with school, temple, and market",
+  "Make a simple map of our village with school, temples",
   "Draw the parts of a plant with labels",
   "Show the process of making chapati step by step",
 ]
@@ -106,50 +106,50 @@ Make it simple enough for any teacher to draw, even with basic artistic skills. 
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-8">
       {/* Input Form */}
-      <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-        <CardHeader>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-3 dark:text-white text-xl sm:text-2xl">
-            <Palette className="h-6 w-6 sm:h-7 sm:w-7" />
+            <Palette className="h-6 w-6 sm:h-7 sm:w-7 text-violet-600 dark:text-violet-400" />
             Chalkboard Visual Aid Generator
           </CardTitle>
-          <CardDescription className="dark:text-gray-400 text-base">
+          <CardDescription className="dark:text-gray-400 text-base leading-relaxed">
             Get step-by-step instructions to draw educational diagrams on blackboard
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-3">
-            <label className="text-sm font-semibold dark:text-gray-300">Describe what you want to draw</label>
+        <CardContent className="space-y-8">
+          <div className="space-y-4">
+            <label className="text-sm font-semibold dark:text-gray-300 block">Describe what you want to draw</label>
             <Textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g., Draw water cycle with sun, clouds, rain, and arrows"
-              className="min-h-[100px] dark:bg-gray-700 dark:border-gray-600 dark:text-white text-base"
+              className="min-h-[120px] dark:bg-gray-700 dark:border-gray-600 dark:text-white text-base rounded-xl focus:ring-2 focus:ring-violet-500 dark:focus:ring-violet-400"
             />
           </div>
 
-          <div className="space-y-3">
-            <label className="text-sm font-semibold dark:text-gray-300">Visual Type (Optional)</label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="space-y-4">
+            <label className="text-sm font-semibold dark:text-gray-300 block">Visual Type (Optional)</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {visualTypes.map((type) => (
                 <Button
                   key={type.id}
                   variant={selectedType === type.id ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedType(selectedType === type.id ? "" : type.id)}
-                  className="justify-start text-left h-auto p-4 dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift"
+                  className="justify-start text-left h-auto p-4 dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift rounded-xl border-2 hover:border-violet-300 dark:hover:border-violet-600 break-words overflow-hidden"
                 >
-                  <div>
-                    <div className="font-semibold">{type.name}</div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">{type.example}</div>
+                  <div className="break-words overflow-hidden">
+                    <div className="font-semibold break-words">{type.name}</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400 break-words line-clamp-2">{type.example}</div>
                   </div>
                 </Button>
               ))}
             </div>
           </div>
 
-          <Button onClick={generateVisualAid} disabled={!description.trim() || isGenerating} className="w-full h-12 text-base font-semibold shadow-professional hover-lift">
+          <Button onClick={generateVisualAid} disabled={!description.trim() || isGenerating} className="w-full h-14 text-base font-semibold shadow-professional hover-lift rounded-xl bg-violet-600 hover:bg-violet-700 dark:bg-violet-700 dark:hover:bg-violet-800">
             {isGenerating ? (
               <>
                 <Loader2 className="h-5 w-5 mr-2 animate-spin" />
@@ -167,23 +167,26 @@ Make it simple enough for any teacher to draw, even with basic artistic skills. 
 
       {/* Generated Instructions */}
       {visualAid && (
-        <Card className="dark:bg-gray-800 dark:border-gray-700">
-          <CardHeader>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-4">
             <div className="flex items-center justify-between">
-              <CardTitle className="dark:text-white">Drawing Instructions</CardTitle>
+              <CardTitle className="dark:text-white flex items-center gap-2">
+                <Palette className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                Step-by-Step Drawing Instructions
+              </CardTitle>
               <Button
                 variant="outline"
                 onClick={downloadInstructions}
-                className="dark:border-gray-600 dark:text-gray-300 bg-transparent"
+                className="dark:border-gray-600 dark:text-gray-300 bg-transparent hover-lift"
               >
                 <Download className="h-4 w-4 mr-2" />
                 Download
               </Button>
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             <div
-              className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg prose dark:prose-invert max-w-none text-sm max-h-96 overflow-y-auto"
+              className="bg-gradient-to-r from-purple-50 via-pink-50 to-indigo-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-6 rounded-xl border-l-4 border-purple-500 dark:border-pink-400 prose dark:prose-invert max-w-none text-base max-h-96 overflow-auto break-words hyphens-auto educational-prose"
               dangerouslySetInnerHTML={renderMarkdown(visualAid)}
             />
           </CardContent>
@@ -191,22 +194,22 @@ Make it simple enough for any teacher to draw, even with basic artistic skills. 
       )}
 
       {/* Sample Prompts */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700">
-        <CardHeader>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-2 dark:text-white">
-            <Lightbulb className="h-5 w-5" />
+            <Lightbulb className="h-5 w-5 text-amber-600 dark:text-amber-400" />
             Try These Examples
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {samplePrompts.map((prompt, index) => (
               <Button
                 key={index}
                 variant="outline"
                 size="sm"
                 onClick={() => setDescription(prompt)}
-                className="justify-start text-left h-auto p-3 dark:border-gray-600 dark:text-gray-300"
+                className="justify-start text-left h-auto p-4 dark:border-gray-600 dark:text-gray-300 shadow-professional hover-lift rounded-xl border-2 hover:border-violet-300 dark:hover:border-violet-600"
               >
                 {prompt}
               </Button>

@@ -106,29 +106,29 @@ Make it practical for teachers with limited resources. Use local examples, festi
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-8">
       {/* Selection Form */}
-      <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-        <CardHeader>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-3 dark:text-white text-xl sm:text-2xl">
-            <Calendar className="h-6 w-6 sm:h-7 sm:w-7" />
+            <Calendar className="h-6 w-6 sm:h-7 sm:w-7 text-teal-600 dark:text-teal-400" />
             Weekly Lesson Planner
           </CardTitle>
-          <CardDescription className="dark:text-gray-400 text-base">
+          <CardDescription className="dark:text-gray-400 text-base leading-relaxed">
             Generate comprehensive 5-day lesson plans with activities and assessments
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3">
-              <label className="text-sm font-semibold dark:text-gray-300">Select Subject</label>
+            <div className="space-y-4">
+              <label className="text-sm font-semibold dark:text-gray-300 block">Select Subject</label>
               <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-                <SelectTrigger className="dark:bg-gray-700 dark:border-gray-600 dark:text-white h-12 text-base">
+                <SelectTrigger className="dark:bg-gray-700 dark:border-gray-600 dark:text-white h-14 text-base rounded-xl">
                   <SelectValue placeholder="Choose subject" />
                 </SelectTrigger>
-                <SelectContent className="dark:bg-gray-700 dark:border-gray-600">
+                <SelectContent className="dark:bg-gray-700 dark:border-gray-600 rounded-xl">
                   {subjects.map((subject) => (
-                    <SelectItem key={subject.id} value={subject.id} className="dark:text-white dark:focus:bg-gray-600 py-3">
+                    <SelectItem key={subject.id} value={subject.id} className="dark:text-white dark:focus:bg-gray-600 py-4 rounded-lg">
                       <div className="flex items-center gap-3">
                         <span className="text-lg">{subject.icon}</span>
                         <span>{subject.name}</span>
@@ -139,15 +139,15 @@ Make it practical for teachers with limited resources. Use local examples, festi
               </Select>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-sm font-semibold dark:text-gray-300">Select Grade</label>
+            <div className="space-y-4">
+              <label className="text-sm font-semibold dark:text-gray-300 block">Select Grade</label>
               <Select value={selectedGrade} onValueChange={setSelectedGrade}>
-                <SelectTrigger className="dark:bg-gray-700 dark:border-gray-600 dark:text-white h-12 text-base">
+                <SelectTrigger className="dark:bg-gray-700 dark:border-gray-600 dark:text-white h-14 text-base rounded-xl">
                   <SelectValue placeholder="Choose grade" />
                 </SelectTrigger>
-                <SelectContent className="dark:bg-gray-700 dark:border-gray-600">
+                <SelectContent className="dark:bg-gray-700 dark:border-gray-600 rounded-xl">
                   {grades.map((grade) => (
-                    <SelectItem key={grade} value={grade} className="dark:text-white dark:focus:bg-gray-600 py-3">
+                    <SelectItem key={grade} value={grade} className="dark:text-white dark:focus:bg-gray-600 py-4 rounded-lg">
                       Grade {grade}
                     </SelectItem>
                   ))}
@@ -159,7 +159,7 @@ Make it practical for teachers with limited resources. Use local examples, festi
           <Button
             onClick={generateLessonPlan}
             disabled={!selectedSubject || !selectedGrade || isGenerating}
-            className="w-full h-12 text-base font-semibold shadow-professional hover-lift"
+            className="w-full h-14 text-base font-semibold shadow-professional hover-lift rounded-xl bg-teal-600 hover:bg-teal-700 dark:bg-teal-700 dark:hover:bg-teal-800"
           >
             {isGenerating ? (
               <>
@@ -178,12 +178,12 @@ Make it practical for teachers with limited resources. Use local examples, festi
 
       {/* Generated Lesson Plan */}
       {lessonPlan && (
-        <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-          <CardHeader>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-4">
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-3 dark:text-white text-xl sm:text-2xl">
-                <Calendar className="h-6 w-6 sm:h-7 sm:w-7" />
-                {subjects.find((s) => s.id === selectedSubject)?.name} - Grade {selectedGrade}
+                <Calendar className="h-6 w-6 sm:h-7 sm:w-7 text-green-600 dark:text-green-400" />
+                5-Day Lesson Plan: {subjects.find((s) => s.id === selectedSubject)?.name} - Grade {selectedGrade}
               </CardTitle>
               <Button
                 variant="outline"
@@ -195,9 +195,9 @@ Make it practical for teachers with limited resources. Use local examples, festi
               </Button>
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             <div
-              className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg prose dark:prose-invert max-w-none text-base max-h-96 overflow-y-auto shadow-inner"
+              className="bg-gradient-to-br from-emerald-50 via-blue-50 to-indigo-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-6 rounded-xl border-l-4 border-green-500 dark:border-emerald-400 prose dark:prose-invert max-w-none text-base max-h-96 overflow-y-auto shadow-inner educational-prose"
               dangerouslySetInnerHTML={renderMarkdown(lessonPlan)}
             />
           </CardContent>
@@ -206,34 +206,34 @@ Make it practical for teachers with limited resources. Use local examples, festi
 
       {/* Features */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-          <CardContent className="p-6 text-center">
-            <Target className="h-10 w-10 text-blue-600 dark:text-blue-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white text-lg">Learning Objectives</h3>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <Target className="h-12 w-12 text-blue-600 dark:text-blue-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Learning Objectives</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Clear, measurable goals for each day</p>
           </CardContent>
         </Card>
 
-        <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-          <CardContent className="p-6 text-center">
-            <Users className="h-10 w-10 text-green-600 dark:text-green-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white text-lg">Group Activities</h3>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <Users className="h-12 w-12 text-emerald-600 dark:text-emerald-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Group Activities</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Collaborative learning for multi-grade classes</p>
           </CardContent>
         </Card>
 
-        <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-          <CardContent className="p-6 text-center">
-            <Clock className="h-10 w-10 text-orange-600 dark:text-orange-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white text-lg">Time Management</h3>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <Clock className="h-12 w-12 text-amber-600 dark:text-amber-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Time Management</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Structured timing for each activity</p>
           </CardContent>
         </Card>
 
-        <Card className="shadow-professional hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/80 backdrop-blur-sm">
-          <CardContent className="p-6 text-center">
-            <BookOpen className="h-10 w-10 text-purple-600 dark:text-purple-400 mx-auto mb-3" />
-            <h3 className="font-semibold mb-2 dark:text-white text-lg">Local Context</h3>
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md rounded-xl">
+          <CardContent className="p-8 text-center">
+            <BookOpen className="h-12 w-12 text-violet-600 dark:text-violet-400 mx-auto mb-4" />
+            <h3 className="font-semibold mb-3 dark:text-white text-lg">Local Context</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Culturally relevant examples and stories</p>
           </CardContent>
         </Card>

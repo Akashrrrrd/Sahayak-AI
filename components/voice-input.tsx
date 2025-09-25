@@ -119,58 +119,58 @@ export default function VoiceInput() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-8">
       {/* Voice Input Card */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 dark:text-white">
-            <Mic className="h-5 w-5" />
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
+          <CardTitle className="flex items-center gap-2 dark:text-white text-xl sm:text-2xl">
+            <Mic className="h-6 w-6 sm:h-7 sm:w-7 text-rose-600 dark:text-rose-400" />
             Voice Content Generator
           </CardTitle>
-          <CardDescription className="dark:text-gray-400">
+          <CardDescription className="dark:text-gray-400 text-base leading-relaxed">
             Speak your teaching request and get instant educational content
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center gap-4">
+        <CardContent className="space-y-8">
+          <div className="flex items-center gap-6">
             <Button
               onClick={isListening ? stopListening : startListening}
               variant={isListening ? "destructive" : "default"}
               size="lg"
-              className="w-full sm:w-auto"
+              className={`w-full sm:w-auto h-14 px-8 rounded-xl shadow-professional hover-lift ${isListening ? 'bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-800' : 'bg-rose-600 hover:bg-rose-700 dark:bg-rose-700 dark:hover:bg-rose-800'}`}
             >
               {isListening ? (
                 <>
-                  <MicOff className="h-4 w-4 mr-2" />
+                  <MicOff className="h-5 w-5 mr-2" />
                   Stop Listening
                 </>
               ) : (
                 <>
-                  <Mic className="h-4 w-4 mr-2" />
+                  <Mic className="h-5 w-5 mr-2" />
                   Start Listening
                 </>
               )}
             </Button>
             {isListening && (
-              <Badge variant="secondary" className="animate-pulse">
+              <Badge variant="secondary" className="animate-pulse px-4 py-2 rounded-xl bg-rose-100 dark:bg-rose-900 text-rose-800 dark:text-rose-200">
                 🎤 Listening...
               </Badge>
             )}
           </div>
 
           {transcript && (
-            <div className="space-y-2">
-              <label className="text-sm font-medium dark:text-gray-300">Your Voice Input:</label>
+            <div className="space-y-4">
+              <label className="text-sm font-semibold dark:text-gray-300 block">Your Voice Input:</label>
               <Textarea
                 value={transcript}
                 onChange={(e) => setTranscript(e.target.value)}
                 placeholder="Your voice input will appear here..."
-                className="min-h-[100px] dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="min-h-[120px] dark:bg-gray-700 dark:border-gray-600 dark:text-white text-base rounded-xl focus:ring-2 focus:ring-rose-500 dark:focus:ring-rose-400"
               />
-              <Button onClick={generateContent} disabled={isGenerating} className="w-full sm:w-auto">
+              <Button onClick={generateContent} disabled={isGenerating} className="w-full sm:w-auto h-14 px-8 text-base font-semibold shadow-professional hover-lift rounded-xl bg-rose-600 hover:bg-rose-700 dark:bg-rose-700 dark:hover:bg-rose-800">
                 {isGenerating ? (
                   <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    <Loader2 className="h-5 w-5 mr-2 animate-spin" />
                     Generating...
                   </>
                 ) : (
@@ -184,33 +184,33 @@ export default function VoiceInput() {
 
       {/* Generated Content */}
       {generatedContent && (
-        <Card className="dark:bg-gray-800 dark:border-gray-700">
-          <CardHeader>
-            <CardTitle className="dark:text-white">Generated Teaching Content</CardTitle>
-            <div className="flex flex-col sm:flex-row gap-2">
+        <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+          <CardHeader className="pb-6">
+            <CardTitle className="dark:text-white text-xl">Generated Teaching Content</CardTitle>
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={speakContent}
-                className="dark:border-gray-600 dark:text-gray-300 bg-transparent"
+                className="dark:border-gray-600 dark:text-gray-300 bg-transparent shadow-professional hover-lift rounded-xl border-2 hover:border-rose-300 dark:hover:border-rose-600"
               >
-                <Volume2 className="h-4 w-4 mr-2" />
+                <Volume2 className="h-5 w-5 mr-2" />
                 Listen
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={downloadContent}
-                className="dark:border-gray-600 dark:text-gray-300 bg-transparent"
+                className="dark:border-gray-600 dark:text-gray-300 bg-transparent shadow-professional hover-lift rounded-xl border-2 hover:border-rose-300 dark:hover:border-rose-600"
               >
-                <Download className="h-4 w-4 mr-2" />
+                <Download className="h-5 w-5 mr-2" />
                 Download
               </Button>
             </div>
           </CardHeader>
           <CardContent>
             <div
-              className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg prose dark:prose-invert max-w-none overflow-y-auto max-h-96"
+              className="bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 dark:from-slate-800/30 dark:via-gray-800/30 dark:to-slate-800/30 p-6 rounded-xl border-l-4 border-rose-500 dark:border-pink-400 prose dark:prose-invert max-w-none text-base max-h-96 overflow-y-auto educational-prose"
               dangerouslySetInnerHTML={renderMarkdown(generatedContent)}
             />
           </CardContent>
@@ -218,37 +218,37 @@ export default function VoiceInput() {
       )}
 
       {/* Example Prompts */}
-      <Card className="dark:bg-gray-800 dark:border-gray-700">
-        <CardHeader>
-          <CardTitle className="dark:text-white">Example Voice Commands</CardTitle>
+      <Card className="shadow-professional-lg hover-lift dark:bg-gray-800 dark:border-gray-700 border-0 bg-white/90 backdrop-blur-md">
+        <CardHeader className="pb-6">
+          <CardTitle className="dark:text-white text-xl">Example Voice Commands</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 gap-4">
-            <div className="space-y-2">
-              <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300">
+          <div className="grid grid-cols-1 gap-6">
+            <div className="space-y-4">
+              <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300 px-4 py-2 rounded-xl border-2">
                 Grade 1-5 (Primary)
               </Badge>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
+              <ul className="text-sm space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed">
                 <li>• "Tell a story about counting using village animals"</li>
                 <li>• "Explain colors using flowers and fruits"</li>
                 <li>• "Create a rhyme about family members"</li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300">
+            <div className="space-y-4">
+              <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300 px-4 py-2 rounded-xl border-2">
                 Grade 6-10 (Secondary)
               </Badge>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
+              <ul className="text-sm space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed">
                 <li>• "Explain photosynthesis using village farming examples"</li>
                 <li>• "Create algebra problems using market scenarios"</li>
                 <li>• "Explain Indian history using local monuments"</li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300">
+            <div className="space-y-4">
+              <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300 px-4 py-2 rounded-xl border-2">
                 Grade 11-12 (Higher Secondary)
               </Badge>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
+              <ul className="text-sm space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed">
                 <li>• "Explain calculus concepts for JEE preparation"</li>
                 <li>• "Create chemistry problems for NEET exam"</li>
                 <li>• "Discuss economic policies affecting rural India"</li>

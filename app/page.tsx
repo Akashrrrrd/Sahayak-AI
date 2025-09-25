@@ -19,42 +19,48 @@ const features = [
     title: "Voice Content Generation",
     description: "Generate teaching content using voice commands",
     icon: Mic,
-    color: "bg-blue-500 dark:bg-blue-600",
+    color: "bg-blue-600 dark:bg-blue-700",
+    hoverColor: "hover:bg-blue-700 dark:hover:bg-blue-800",
   },
   {
     id: "worksheet",
     title: "Image to Worksheet",
     description: "Convert textbook photos into differentiated worksheets",
     icon: Camera,
-    color: "bg-green-500 dark:bg-green-600",
+    color: "bg-emerald-600 dark:bg-emerald-700",
+    hoverColor: "hover:bg-emerald-700 dark:hover:bg-emerald-800",
   },
   {
     id: "qa",
     title: "Instant Q&A",
     description: "Get immediate answers to student questions with local analogies",
     icon: MessageCircle,
-    color: "bg-purple-500 dark:bg-purple-600",
+    color: "bg-indigo-600 dark:bg-indigo-700",
+    hoverColor: "hover:bg-indigo-700 dark:hover:bg-indigo-800",
   },
   {
     id: "planner",
     title: "Lesson Planner",
     description: "Create weekly lesson plans with activities and assessments",
     icon: Calendar,
-    color: "bg-orange-500 dark:bg-orange-600",
+    color: "bg-teal-600 dark:bg-teal-700",
+    hoverColor: "hover:bg-teal-700 dark:hover:bg-teal-800",
   },
   {
     id: "visual",
     title: "Visual Aids",
     description: "Generate chalkboard-friendly diagrams and illustrations",
     icon: Palette,
-    color: "bg-pink-500 dark:bg-pink-600",
+    color: "bg-violet-600 dark:bg-violet-700",
+    hoverColor: "hover:bg-violet-700 dark:hover:bg-violet-800",
   },
   {
     id: "quiz",
     title: "Quiz Creator",
     description: "Generate interactive quizzes and assessments for classroom use",
     icon: CheckCircle,
-    color: "bg-indigo-500 dark:bg-indigo-600",
+    color: "bg-slate-600 dark:bg-slate-700",
+    hoverColor: "hover:bg-slate-700 dark:hover:bg-slate-800",
   },
 ]
 
@@ -113,7 +119,7 @@ const renderFeatureComponent = () => {
                 >
                   <CardHeader className="pb-6">
                     <div className="flex flex-col items-center gap-4">
-                      <div className={`p-5 rounded-2xl ${feature.color} shadow-professional-lg group-hover:scale-105 transition-transform duration-300`}>
+                      <div className={`p-5 rounded-2xl ${feature.color} ${feature.hoverColor} shadow-professional-lg group-hover:scale-105 transition-all duration-300`}>
                         <IconComponent className="h-10 w-10 sm:h-12 sm:w-12 text-white" />
                       </div>
                       <CardTitle className="text-xl sm:text-2xl lg:text-3xl dark:text-white font-bold text-center leading-tight">{feature.title}</CardTitle>
